@@ -1,0 +1,16 @@
+{
+    "python_version": "3.14.0",
+    "github_tag": "v3.14.0",
+    "documents": [
+        {
+            "source": "tutorial/introduction.rst",
+            "local_file": "docs\\python-3.14.0\\introduction.rst",
+            "url": "https://raw.githubusercontent.com/python/cpython/v3.14.0/Doc/tutorial/introduction.rst"
+        },
+        {
+            "source": "tutorial/controlflow.rst",
+            "local_file": "docs\\python-3.14.0\\controlflow.rst",
+            "url": "https://raw.githubusercontent.com/python/cpython/v3.14.0/Doc/tutorial/controlflow.rst"
+        }
+    ]
+}

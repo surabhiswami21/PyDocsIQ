@@ -1,0 +1,20 @@
+
+# Python environments
+venv/
+.venv/
+
+# Secrets
+.env
+.env.*
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Generated files
+processed/
+*.index
+
+# IDE files
+.vscode/
+.idea/
