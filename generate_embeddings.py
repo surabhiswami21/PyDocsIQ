@@ -7,9 +7,10 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
+BASE_DIR = Path(__file__).resolve().parent
 PYTHON_VERSION = "3.14.0"
 
-load_dotenv()
+load_dotenv(BASE_DIR / ".env", override=False)
 
 api_key = os.getenv("GEMINI_API_KEY")
 
@@ -19,10 +20,14 @@ if not api_key:
 client = genai.Client(api_key=api_key)
 
 # Load version-specific chunks
-input_file = Path("processed") / f"chunks-{PYTHON_VERSION}.json"
+output_dir = BASE_DIR / "processed"
+input_file = output_dir / f"chunks-{PYTHON_VERSION}.json"
 
 with open(input_file, "r", encoding="utf-8") as file:
     chunks = json.load(file)
+
+if not chunks:
+    raise ValueError(f"No chunks found in {input_file}")
 
 print("Total chunks loaded:", len(chunks))
 
@@ -51,10 +56,8 @@ for chunk, embedding in zip(chunks, result.embeddings):
     })
 
 # Save embeddings
-output_file = (
-    Path("processed")
-    / f"embeddings-{PYTHON_VERSION}.json"
-)
+output_dir.mkdir(parents=True, exist_ok=True)
+output_file = output_dir / f"embeddings-{PYTHON_VERSION}.json"
 
 with open(output_file, "w", encoding="utf-8") as file:
     json.dump(embedded_chunks, file, indent=4)

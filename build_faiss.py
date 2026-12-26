@@ -4,12 +4,11 @@ import faiss
 import numpy as np
 from pathlib import Path
 
+BASE_DIR = Path(__file__).resolve().parent
 PYTHON_VERSION = "3.14.0"
 
-input_file = (
-    Path("processed")
-    / f"embeddings-{PYTHON_VERSION}.json"
-)
+processed_dir = BASE_DIR / "processed"
+input_file = processed_dir / f"embeddings-{PYTHON_VERSION}.json"
 
 with open(input_file, "r", encoding="utf-8") as file:
     data = json.load(file)
@@ -27,10 +26,8 @@ index = faiss.IndexFlatL2(dimension)
 index.add(vectors)
 
 # Save version-specific index
-output_file = (
-    Path("processed")
-    / f"faiss-{PYTHON_VERSION}.index"
-)
+processed_dir.mkdir(parents=True, exist_ok=True)
+output_file = processed_dir / f"faiss-{PYTHON_VERSION}.index"
 
 faiss.write_index(index, str(output_file))
 

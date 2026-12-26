@@ -8,10 +8,12 @@ from pathlib import Path
 # 1. CONFIGURATION
 # ==========================================
 
+BASE_DIR = Path(__file__).resolve().parent
+
 PYTHON_VERSION = "3.14.0"
 
-DOCS_DIR = Path("docs") / f"python-{PYTHON_VERSION}"
-OUTPUT_DIR = Path("processed")
+DOCS_DIR = BASE_DIR / "docs" / f"python-{PYTHON_VERSION}"
+OUTPUT_DIR = BASE_DIR / "processed"
 
 OUTPUT_FILE = (
     OUTPUT_DIR / f"chunks-{PYTHON_VERSION}.json"

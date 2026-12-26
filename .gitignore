@@ -1,4 +1,3 @@
-
 # Python environments
 venv/
 .venv/
@@ -6,15 +5,22 @@ venv/
 # Secrets
 .env
 .env.*
+!.env.example
 
 # Python cache
 __pycache__/
 *.pyc
+*.pyo
 
-# Generated files
-processed/
+# Generated files (keep only the required production index artifacts)
+processed/*
+!processed/embeddings-3.14.0.json
+!processed/faiss-3.14.0.index
 *.index
+!processed/faiss-3.14.0.index
 
-# IDE files
+# IDE / OS files
 .vscode/
 .idea/
+.DS_Store
+Thumbs.db

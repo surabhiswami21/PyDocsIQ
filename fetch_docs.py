@@ -13,7 +13,8 @@ BASE_URL = (
     f"{GITHUB_TAG}/Doc"
 )
 
-DOCS_DIR = Path("docs") / f"python-{PYTHON_VERSION}"
+BASE_DIR = Path(__file__).resolve().parent
+DOCS_DIR = BASE_DIR / "docs" / f"python-{PYTHON_VERSION}"
 DOCS_DIR.mkdir(parents=True, exist_ok=True)
 
 FILES = [
